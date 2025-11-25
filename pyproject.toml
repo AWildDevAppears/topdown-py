@@ -1,0 +1,26 @@
+[project]
+authors = [{name = "awilddevappears", email = "joshuacburgess32@gmail.com"}]
+dependencies = ["pygame-ce>=2.5.6,<3"]
+name = "topdown-py"
+requires-python = ">= 3.11"
+version = "0.1.0"
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.pypi-dependencies]
+topdown_py = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+test = "pytest"
+lint = "black ."
+build = "python -m topdown_py.main"
+
+[tool.pixi.dependencies]
+black = ">=25.1.0,<26"
+pytest = ">=9.0.1,<10"

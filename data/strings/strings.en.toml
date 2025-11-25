@@ -1,0 +1,5 @@
+main_menu_game_title = "WIP"
+main_menu_new_game_button = "New game"
+main_menu_load_game_button = "Load game"
+main_menu_exit_game_button = "Quit"
+main_menu_settings_button = "Settings"
