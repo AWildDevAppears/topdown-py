@@ -48,6 +48,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2025b-h78e105d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb8e6e7a_2.conda
       - pypi: https://files.pythonhosted.org/packages/3a/98/e5cd3053eac63d6a2622c654d4b09977375939beda34d203f064dac5dfd9/pygame_ce-2.5.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+      - pypi: https://files.pythonhosted.org/packages/29/bf/d2589b06e39a6588480e6313ab530a6073a4ac6734d0f48a1883a5c46236/pygame_gui-0.6.14-py2.py3-none-any.whl
+      - pypi: https://files.pythonhosted.org/packages/5a/73/9a0b2974dd9a3d50788d235f10c4d73c2efcd22926036309645fc2f0db0c/python_i18n-0.3.9-py3-none-any.whl
       - pypi: ./
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_libgcc_mutex-0.1-conda_forge.tar.bz2
@@ -400,6 +402,14 @@ packages:
   version: 2.5.6
   sha256: 266f976feb1a61bf19163416897189e6e7a8f78c362576a0afa214ffb7f1d18e
   requires_python: '>=3.9'
+- pypi: https://files.pythonhosted.org/packages/29/bf/d2589b06e39a6588480e6313ab530a6073a4ac6734d0f48a1883a5c46236/pygame_gui-0.6.14-py2.py3-none-any.whl
+  name: pygame-gui
+  version: 0.6.14
+  sha256: e351e88fab01756af6338d071c3cf6ce832a90c3b9f7db4fcb7b5216d5634482
+  requires_dist:
+  - pygame-ce>=2.5.3
+  - python-i18n>=0.3.9
+  requires_python: '>=3.10'
 - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.19.2-pyhd8ed1ab_0.conda
   sha256: 5577623b9f6685ece2697c6eb7511b4c9ac5fb607c9babc2646c811b428fd46a
   md5: 6b6ece66ebcae2d5f326c77ef2c5a066
@@ -460,6 +470,12 @@ packages:
   size: 36681389
   timestamp: 1761176838143
   python_site_packages_path: lib/python3.14/site-packages
+- pypi: https://files.pythonhosted.org/packages/5a/73/9a0b2974dd9a3d50788d235f10c4d73c2efcd22926036309645fc2f0db0c/python_i18n-0.3.9-py3-none-any.whl
+  name: python-i18n
+  version: 0.3.9
+  sha256: bda5b8d889ebd51973e22e53746417bd32783c9bd6780fd27cadbb733915651d
+  requires_dist:
+  - pyyaml>=3.10 ; extra == 'yaml'
 - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-8_cp314.conda
   build_number: 8
   sha256: ad6d2e9ac39751cc0529dd1566a26751a0bf2542adb0c232533d32e176e21db5
@@ -511,9 +527,10 @@ packages:
 - pypi: ./
   name: topdown-py
   version: 0.1.0
-  sha256: cbdfebdbbc287ded04b21ab68aabeef2429d59b93259ad869a1c1a8a88fa1e21
+  sha256: 44f6c65beceab587c21446c6282ed0ea3e88fe63abe597d1cdff494bfcfd6e00
   requires_dist:
   - pygame-ce>=2.5.6,<3
+  - pygame-gui>=0.6.14,<0.7
   requires_python: '>=3.11'
   editable: true
 - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.15.0-pyhcf101f3_0.conda

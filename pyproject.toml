@@ -1,6 +1,6 @@
 [project]
 authors = [{name = "awilddevappears", email = "joshuacburgess32@gmail.com"}]
-dependencies = ["pygame-ce>=2.5.6,<3"]
+dependencies = ["pygame-ce>=2.5.6,<3", "pygame-gui>=0.6.14,<0.7"]
 name = "topdown-py"
 requires-python = ">= 3.11"
 version = "0.1.0"
