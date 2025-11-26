@@ -26,7 +26,6 @@ class _MainMenuMode(BaseMode):
         self.manager: pygame_gui.UIManager
         self.navigator: Callable[[GameMode], None]
 
-
         # Buttons
 
         self._continue_button: UIButton
@@ -72,7 +71,6 @@ class _MainMenuMode(BaseMode):
 
         self._quit_button = pygame_gui.elements.UIButton(pygame.Rect((10, 250), (game_config.window_width - 20, 50)), strings.get_string("main_menu_exit_game_button"), self.manager)
 
-        pass
 
     @override
     def event_handler(self, event: pygame.Event):

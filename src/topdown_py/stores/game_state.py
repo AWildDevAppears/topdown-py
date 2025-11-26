@@ -3,8 +3,10 @@ import pygame
 from pygame.surface import Surface
 from topdown_py.helpers.config import game_config
 from topdown_py.helpers.strings import strings
+from topdown_py.modes.base_mode import BaseMode
 from topdown_py.modes.game_modes import GameMode
 from topdown_py.modes.main_menu_mode import main_menu_mode
+from topdown_py.modes.play_mode import play_mode
 
 
 
@@ -32,17 +34,14 @@ class _GameState:
         self._mode = mode
 
         if mode is GameMode.MAIN_MENU:
-            self._preloader = main_menu_mode.preload
-            self._updater = main_menu_mode.update
-            self._event_handler = main_menu_mode.event_handler
-            pass
+            self._attach_mode(main_menu_mode)
         elif mode is GameMode.PLAY:
-            pass
+            self._attach_mode(play_mode)
+
+        self.preload()
 
 
     def run(self):
-        self.preload()
-
         running = True
         while running:
             for event in pygame.event.get():
@@ -68,6 +67,11 @@ class _GameState:
 
     def update(self):
         self._updater(self.screen)
+
+    def _attach_mode(self, mode: BaseMode):
+        self._preloader = mode.preload
+        self._updater = mode.update
+        self._event_handler = mode.event_handler
 
 
     def _base_updater(self, _: pygame.Surface):
