@@ -10,6 +10,7 @@ from topdown_py.helpers.strings import strings
 from topdown_py.modes.base_mode import BaseMode
 from topdown_py.modes.game_modes import GameMode
 
+
 class MainMenuItems(Enum):
     CONTINUE = 0
     NEW_GAME = 1
@@ -17,10 +18,17 @@ class MainMenuItems(Enum):
     SETTINGS = 3
     QUIT = 4
 
+
 class _MainMenuMode(BaseMode):
     def __init__(self) -> None:
         super().__init__()
-        self.menu_items: list[MainMenuItems] = [MainMenuItems.CONTINUE, MainMenuItems.NEW_GAME, MainMenuItems.LOAD_GAME, MainMenuItems.SETTINGS, MainMenuItems.QUIT]
+        self.menu_items: list[MainMenuItems] = [
+            MainMenuItems.CONTINUE,
+            MainMenuItems.NEW_GAME,
+            MainMenuItems.LOAD_GAME,
+            MainMenuItems.SETTINGS,
+            MainMenuItems.QUIT,
+        ]
         self.selected_item: MainMenuItems = MainMenuItems.NEW_GAME
         self._clock: pygame.Clock = pygame.time.Clock()
         self.manager: pygame_gui.UIManager
@@ -55,22 +63,42 @@ class _MainMenuMode(BaseMode):
         self.manager.update(time_delta)
         self.manager.draw_ui(screen)
 
-
     @override
     def preload(self, screen: pygame.Surface, navigator: Callable[[GameMode], None]):
-        self.manager = pygame_gui.UIManager((game_config.window_width, game_config.window_height))
+        self.manager = pygame_gui.UIManager(
+            (game_config.window_width, game_config.window_height)
+        )
         self.navigator = navigator
 
-        self._continue_button = pygame_gui.elements.UIButton(pygame.Rect((10, 10), (game_config.window_width - 20, 50)), strings.get_string("main_menu_new_game_button"), self.manager)
+        self._continue_button = pygame_gui.elements.UIButton(
+            pygame.Rect((10, 10), (game_config.window_width - 20, 50)),
+            strings.get_string("main_menu_new_game_button"),
+            self.manager,
+        )
 
-        self._new_game_button = pygame_gui.elements.UIButton(pygame.Rect((10, 70), (game_config.window_width - 20, 50)), strings.get_string("main_menu_new_game_button"), self.manager)
+        self._new_game_button = pygame_gui.elements.UIButton(
+            pygame.Rect((10, 70), (game_config.window_width - 20, 50)),
+            strings.get_string("main_menu_new_game_button"),
+            self.manager,
+        )
 
-        self._load_game_button = pygame_gui.elements.UIButton(pygame.Rect((10, 130), (game_config.window_width - 20, 50)), strings.get_string("main_menu_load_game_button"), self.manager)
+        self._load_game_button = pygame_gui.elements.UIButton(
+            pygame.Rect((10, 130), (game_config.window_width - 20, 50)),
+            strings.get_string("main_menu_load_game_button"),
+            self.manager,
+        )
 
-        self._settings_button = pygame_gui.elements.UIButton(pygame.Rect((10, 190), (game_config.window_width - 20, 50)), strings.get_string("main_menu_settings_button"), self.manager)
+        self._settings_button = pygame_gui.elements.UIButton(
+            pygame.Rect((10, 190), (game_config.window_width - 20, 50)),
+            strings.get_string("main_menu_settings_button"),
+            self.manager,
+        )
 
-        self._quit_button = pygame_gui.elements.UIButton(pygame.Rect((10, 250), (game_config.window_width - 20, 50)), strings.get_string("main_menu_exit_game_button"), self.manager)
-
+        self._quit_button = pygame_gui.elements.UIButton(
+            pygame.Rect((10, 250), (game_config.window_width - 20, 50)),
+            strings.get_string("main_menu_exit_game_button"),
+            self.manager,
+        )
 
     @override
     def event_handler(self, event: pygame.Event):
@@ -81,7 +109,6 @@ class _MainMenuMode(BaseMode):
                 self.navigator(GameMode.PLAY)
             elif event.ui_element == self._continue_button:
                 self.navigator(GameMode.PLAY)
-
 
         _ = self.manager.process_events(event)
         return True

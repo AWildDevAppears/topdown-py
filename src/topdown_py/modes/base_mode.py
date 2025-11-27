@@ -4,7 +4,7 @@ import pygame
 from topdown_py.modes.game_modes import GameMode
 
 
-class BaseMode():
+class BaseMode:
     def update(self, screen: pygame.Surface):
         pass
 
