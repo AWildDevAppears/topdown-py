@@ -3,3 +3,12 @@
 width = 640
 height = 420
 
+
+[input]
+mouse_sensitivity = 1
+
+[input.keybinds]
+move_left = ["a", "left"]
+move_right = ["d", "right"]
+move_up = ["w", "up"]
+move_down = ["s", "down"]

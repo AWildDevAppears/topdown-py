@@ -8,6 +8,14 @@ class _Config:
         self.window_width: int = 0
         self.window_height: int = 0
 
+        self.keybinds: dict[str, list[str]] = {
+            "move_left": [],
+            "move_right": [],
+            "move_up": [],
+            "move_down": [],
+        }
+
+
         self._parse_config(default_config_path)
 
     def viewport_size(self):
@@ -27,5 +35,20 @@ class _Config:
                     window["height"] if "height" in window else self.window_height
                 )
 
+
+            if "input" in data:
+                input = data["input"]
+
+
+                if "keybinds" in input:
+                    keys = input["keybinds"]
+
+                    print(keys.items())
+
+
+
+                    for key, value in keys.items():
+                        if key in self.keybinds:
+                            self.keybinds[key] = value
 
 game_config = _Config()

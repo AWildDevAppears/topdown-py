@@ -1,8 +1,22 @@
-from pygame.constants import K_DOWN, K_LEFT, K_RIGHT, K_UP
 from pygame.key import ScancodeWrapper
+from pygame.math import Vector2
 from typing_extensions import override
 import pygame
 
+from topdown_py.helpers.config import game_config
+
+def _is_action_called(command: str, pressed_keys: ScancodeWrapper):
+    if not command in game_config.keybinds:
+        return False
+
+    keys = game_config.keybinds[command]
+
+    for key in keys:
+        code = pygame.key.key_code(key)
+
+        if pressed_keys[code]:
+            return True
+    return False
 
 class PlayerPawn(pygame.sprite.Sprite):
     def __init__(self) -> None:
@@ -10,43 +24,29 @@ class PlayerPawn(pygame.sprite.Sprite):
         self.surf: pygame.Surface = pygame.Surface((75, 75))
         _ = self.surf.fill((0, 0, 0))
         self.rect: pygame.Rect = self.surf.get_rect()
+        self.pos: Vector2 = Vector2(self.rect.center)
+        self.speed: int = 300
+        self.clock: pygame.Clock = pygame.Clock()
+
 
     @override
     def update(self, pressed_keys: ScancodeWrapper):
-        y_move = True
-        x_move = True
+        fps_normal = self.clock.tick() * 0.001
 
-        # If we have 2 movements that cancel each other out, ignore them
-        if (
-            pressed_keys[K_UP]
-            and pressed_keys[K_DOWN]
-            or not pressed_keys[K_UP]
-            and not pressed_keys[K_DOWN]
-        ):
-            y_move = False
+        _ = _is_action_called("move_right", pressed_keys)
 
-        if (
-            pressed_keys[K_LEFT]
-            and pressed_keys[K_RIGHT]
-            or not pressed_keys[K_LEFT]
-            and not pressed_keys[K_RIGHT]
-        ):
-            x_move = False
+        direction: Vector2 = Vector2(
+            _is_action_called("move_right", pressed_keys) - _is_action_called("move_left", pressed_keys),
+            _is_action_called("move_down", pressed_keys) - _is_action_called("move_up", pressed_keys))
 
-        if not x_move and not y_move:
-            return
+        if direction.length() > 0:
+            direction = direction.normalize()
 
-        if x_move:
-            if pressed_keys[K_LEFT]:
-                self.rect.move_ip(-5, 0)
-            elif pressed_keys[K_RIGHT]:
-                self.rect.move_ip(5, 0)
+        move_speed = direction * self.speed
+        self.pos += move_speed * fps_normal
+        self.rect.center = round(self.pos.x), round(self.pos.y)
 
-        if y_move:
-            if pressed_keys[K_UP]:
-                self.rect.move_ip(0, -5)
-            elif pressed_keys[K_DOWN]:
-                self.rect.move_ip(0, 5)
 
     def draw(self, surface: pygame.Surface):
+        self.rect.clamp_ip(surface.get_rect())
         surface.blit(self.surf, self.rect)
